@@ -1,0 +1,37 @@
+<div class="m-auto">
+    <div class=" bg-white ">
+        <h3 class="text-md font-semibold mb-3">Revenue Contribution</h3>
+
+        <div class="relative flex justify-center p-3 border border-gray-200 rounded-lg items-center">
+            <ngx-charts-pie-chart [results]="chartData" [scheme]="colorScheme" [doughnut]="true" [legend]="false"
+                [labels]="false" [explodeSlices]="false" [gradient]="false" [arcWidth]="0.15" [view]="[150, 200]">
+            </ngx-charts-pie-chart>
+
+            <div class="absolute text-center">
+                <p class="text-xs text-gray-400">Monthly budget</p>
+                <p class="text-lg font-semibold">${{ total }}</p>
+            </div>
+        </div>
+
+        <div class="mt-4 text-sm">
+            <div class="flex justify-between border-b pb-1 text-gray-400 text-xs">
+                <span></span>
+                <span>This month</span>
+                <span>Total</span>
+            </div>
+
+            <div class="flex justify-between py-1">
+                <span class="text-xs text-gray-400" >Sales training</span>
+                <span class="font-medium">$384.93</span>
+                <span class="text-green-500">+ $232.19</span>
+            </div>
+
+            <div class="flex justify-between py-1">
+                <span class="text-xs text-gray-400" >Other expenses</span>
+                <span class="font-medium">$200</span>
+                <span class="text-red-500">- $25</span>
+            </div>
+        </div>
+    </div>
+
+</div>

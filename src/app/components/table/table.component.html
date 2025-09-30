@@ -1,0 +1,107 @@
+<table class="min-w-full border-collapse  ">
+  <thead class="border-b border-gray-200">
+    <tr>
+      <th *ngFor="let col of columns" class=" px-4 py-2 text-left font-medium text-sm text-gray-400">
+        {{ col.header }}
+      </th>
+      <th *ngIf="actions.length > 0" class=" px-4 py-2 font-medium text-sm text-gray-400"></th>
+    </tr>
+  </thead>
+  <tbody class="border-b border-gray-200">
+  <tr *ngFor="let row of paginatedData" class="odd:bg-white even:bg-gray-50 py-3">
+    
+    <td *ngFor="let col of columns" class="px-4 py-4">
+      
+      <!-- Name Column with Avatar -->
+      <ng-container *ngIf="col.field === 'name'; else checkArray">
+        <div class="flex items-center gap-2">
+          <img 
+            [src]="row.imageUrl || 'assets/images/avatar.png'" 
+            alt="avatar" 
+            class="w-6 h-6 rounded-full"
+          />
+          <span class="text-sm text-gray-700">{{ row[col.field] }}</span>
+        </div>
+      </ng-container>
+
+      <!-- Array Column -->
+      <ng-template #checkArray>
+        <ng-container *ngIf="col.isArray; else checkStatus">
+          <div class="flex flex-wrap gap-1">
+            <span
+              *ngFor="let item of getArrayPreview(row[col.field]); let i = index"
+              [ngClass]="colors[i % colors.length]"
+              class="px-2 py-1 rounded-full font-medium text-xs"
+            >
+              {{ item }}
+            </span>
+          </div>
+        </ng-container>
+      </ng-template>
+
+      <!-- Status Column -->
+      <ng-template #checkStatus>
+        <ng-container *ngIf="col.isStatus; else normalCell">
+          <span [ngClass]="getStatusClasses(row[col.field])" class="text-xs">
+            {{ row[col.field] }}
+          </span>
+        </ng-container>
+      </ng-template>
+
+      <!-- Normal Cell -->
+      <ng-template #normalCell>
+        <span class="text-sm text-gray-500">{{ row[col.field] }}</span>
+      </ng-template>
+
+    </td>
+
+    <td *ngIf="actions.length > 0" class="px-4 py-2">
+      <div class="flex gap-2">
+        <button
+          *ngFor="let action of actions"
+          [ngClass]="action.colorClass || ' text-gray-700'"
+          class="flex items-center gap-1 px-3 py-1 rounded hover:opacity-80 transition"
+          (click)="onActionClick(action.action, row)"
+        >
+           <img [src]="action.label" alt="" srcset="" class="w-4 h-4"/>
+        </button>
+      </div>
+    </td>
+
+  </tr>
+</tbody>
+
+</table>
+
+<div class="mt-8 flex justify-between items-center">
+  <button
+    class="px-2 py-1 border rounded-md text-sm text-black disabled:opacity-50"
+    [disabled]="currentPage === 1"
+    (click)="currentPage = currentPage - 1"
+  >
+    ⇦ Previous
+  </button>
+   <div>
+     <ng-container *ngFor="let page of pages">
+    <button
+      class="px-3 py-1 rounded-md text-sm"
+      [ngClass]="{
+        'bg-purple-500 text-white font-bold': currentPage === page,
+        'bg-gray-200 text-gray-600': currentPage !== page
+      }"
+      (click)="currentPage = page"
+    >
+      {{ page }}
+    </button>
+  </ng-container>
+   </div>
+  <button
+  
+    class="px-2 py-1 border rounded-md text-sm text-black disabled:opacity-50 "
+    [disabled]="currentPage * pageSize >= data.length"
+    (click)="currentPage = currentPage + 1"
+  >
+    Next ⇨
+  </button>
+</div>
+

@@ -1,0 +1,20 @@
+
+
+<div  class="row gap-2 w-100  m-auto" >
+    <div class="col-md border  bg-white px-3 py-3 rounded-md mb-3 shadow-md" *ngFor="let stat of statsData" >
+        <div class="flex  justify-between mb-2">
+            <p class="text-xs text-gray-400 text-start" >{{stat.name}}</p>
+            <div class="flex">
+               <img 
+                [src]="stat.rate >= 0 ? 'assets/images/upward.png' : 'assets/images/downward.png'" 
+                alt="direction" height="30" width="20"
+                />
+                <p class="text-xs " [ngClass]="stat.rate >= 0 ? 'text-green-500' : 'text-red-500'">
+                {{ stat.rate }}%
+            </p>
+            </div>
+        </div>
+        <p class="font-bold text-lg mb-3" > {{stat.value}} </p>
+        <p class="text-xs text-gray-400" > Compared to last {{stat.camparison}} </p>
+    </div>
+</div>
